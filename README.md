@@ -136,12 +136,12 @@ PsTerminateSystemThread(0);
 
 ## 5. IOCTL Interface & Process Termination
 
-### IOCTL 0x00222214 (`DispatchDeviceControl`)
+### IOCTL 0x00222014 (`DispatchDeviceControl`)
 
 The device control handler (`sub_140001020`) checks for a specific control code:
 
 ```c
-CurrentStackLocation->Parameters.Read.ByteOffset.LowPart == 0x00222214
+CurrentStackLocation->Parameters.Read.ByteOffset.LowPart == 0x00222014
 ```
 
 When triggered:
@@ -211,7 +211,7 @@ When the system shuts down (`IRP_MJ_SHUTDOWN`), the driver checks `KeGetCurrentI
 
 | Risk | Description |
 |---|---|
-| **Abusable IOCTL** | IOCTL 0x00222214 allows terminating any process if a user-mode component can open the device |
+| **Abusable IOCTL** | IOCTL 0x00222014 allows terminating any process if a user-mode component can open the device |
 | **Permissive ACL** | No authentication or ACL check in the dispatch — any handle-holder can kill arbitrary PIDs |
 | **Driver is signed** | Lenovo signing means it would load on (almost) any x64 Windows system |
 
